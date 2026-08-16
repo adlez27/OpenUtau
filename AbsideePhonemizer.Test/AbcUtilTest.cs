@@ -1,4 +1,5 @@
-﻿using OpenUtau.Classic;
+﻿using System.Linq;
+using OpenUtau.Classic;
 using OpenUtau.Core;
 using Xunit;
 using Xunit.Abstractions;

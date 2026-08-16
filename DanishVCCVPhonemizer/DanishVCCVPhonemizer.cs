@@ -1,4 +1,6 @@
-﻿using OpenUtau.Api;
+﻿using System.Collections.Generic;
+using System.Linq;
+using OpenUtau.Api;
 using OpenUtau.Core.G2p;
 using OpenUtau.Plugin.Builtin;
 

@@ -33,7 +33,7 @@ namespace AbsideePhonemizer {
             for (int i = 0; i < phonemes.Count; i++) {
                 var attr = note.phonemeAttributes?.FirstOrDefault(attr => attr.index == i) ?? default;
                 string color = attr.voiceColor;
-                int toneShift = attr.toneShift;
+                int toneShift = attr.toneShift??0;
                 var phoneme = phonemes[i];
                 while (noteIndex < notes.Length - 1 && notes[noteIndex].position - note.position < phoneme.position) {
                     noteIndex++;
@@ -82,7 +82,7 @@ namespace AbsideePhonemizer {
                 new Phoneme {
                     phoneme = $"{vowel}_Eb5",
                     position = phoneme.position + 20,
-                    attributes = phoneme.attributes
+                    expressions = phoneme.expressions
                 }
             };
             return split;
@@ -116,8 +116,8 @@ namespace AbsideePhonemizer {
 
             // Must be same pitch subbank
             var subbanks = (List<USubbank>)singer.Subbanks;
-            var leftTone = leftBaseTone + leftAttr.toneShift;
-            var rightTone = rightBaseTone + rightAttr.toneShift;
+            var leftTone = leftBaseTone + (leftAttr.toneShift??0);
+            var rightTone = rightBaseTone + (rightAttr.toneShift??0);
             var subbank = subbanks.Find(subbank => string.IsNullOrEmpty(subbank.Color)
                 && subbank.toneSet.Contains(leftTone)
                 && subbank.toneSet.Contains(rightTone));

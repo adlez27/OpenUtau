@@ -346,7 +346,7 @@ namespace CyriljiPhonemizer {
 
                 int vcLength = 120;
                 var attr = nextNeighbour.Value.phonemeAttributes?.FirstOrDefault(attr => attr.index == 0) ?? default;
-                if (singer.TryGetMappedOto(nextLyric, nextNeighbour.Value.tone + attr.toneShift, attr.voiceColor, out var oto)) {
+                if (singer.TryGetMappedOto(nextLyric, nextNeighbour.Value.tone + (attr.toneShift??0), attr.voiceColor, out var oto)) {
                     vcLength = MsToTick(oto.Preutter);
                 }
                 vcLength = Convert.ToInt32(Math.Min(totalDuration / 2, vcLength * (attr.consonantStretchRatio ?? 1)));
@@ -363,7 +363,7 @@ namespace CyriljiPhonemizer {
                 var attr = note.phonemeAttributes?.FirstOrDefault(attr => attr.index == i) ?? default;
                 string alt = attr.alternate?.ToString() ?? string.Empty;
                 string color = attr.voiceColor;
-                int toneShift = attr.toneShift;
+                int toneShift = attr.toneShift??0;
                 var phoneme = phonemes[i];
                 while (noteIndex < notes.Length - 1 && notes[noteIndex].position - note.position < phoneme.position) {
                     noteIndex++;
